@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Job Tracker
 
-## Getting Started
+Job Tracker is a dashboard for keeping track of job applications. Each entry records the company, position, application date, and status. The available statuses are Pending, Interview, Offer, and Rejected.
 
-First, run the development server:
+The dashboard uses Next.js App Router, React, TypeScript, and Tailwind CSS. Next.js route handlers store application records in the `applications` collection of the `job-tracker` MongoDB database.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Local setup
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+You'll need Node.js 24 or later, npm, and access to a local MongoDB server or a MongoDB Atlas cluster.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Clone the repository and install dependencies.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+   ```sh
+   git clone https://github.com/UL2IMATE/Job-Tracker.git
+   cd Job-Tracker
+   npm ci
+   ```
 
-## Learn More
+2. Create a `.env.local` file in the project root. For a local MongoDB server on the default port, use the example below. For Atlas, use your cluster connection string and make sure your database user can read and write to the `job-tracker` database.
 
-To learn more about Next.js, take a look at the following resources:
+   ```dotenv
+   MONGODB_URI=mongodb://127.0.0.1:27017
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+3. Start the development server with `npm run dev` and open [http://localhost:3000](http://localhost:3000).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+If PowerShell blocks `npm.ps1`, use `npm.cmd` in the commands above.
 
-## Deploy on Vercel
+## Application API
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| Method | Path | Purpose |
+| --- | --- | --- |
+| `GET` | `/api/applications` | List applications |
+| `POST` | `/api/applications` | Add an application |
+| `PATCH` | `/api/applications/<id>` | Update an application by its MongoDB ID |
+| `DELETE` | `/api/applications/<id>` | Delete an application by its MongoDB ID |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Send `company`, `position`, `status`, and `dateApplied` in the JSON body for create and update requests. Use `pending`, `interview`, `offer`, or `rejected` for `status` and `YYYY-MM-DD` for `dateApplied`.
+
+## Current limitations
+
+- The dashboard summary cards display placeholder counts.
+- Editing can report “Application not found” after MongoDB has saved the update. Reload the dashboard to see the saved record.
+
+## npm scripts
+
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run lint` | Run ESLint |
+| `npm run build` | Create a production build |
+| `npm start` | Serve a completed production build |
